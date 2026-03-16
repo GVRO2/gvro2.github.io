@@ -1,0 +1,12 @@
+title: Gabriel Vieira - Portfólio
+description: Engenheiro de Software especializado em visualização de dados e APIs do Google Maps.
+baseurl: ""
+url: "http://example.com"
+markdown: kramdown
+plugins:
+  - jekyll-feed
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor/

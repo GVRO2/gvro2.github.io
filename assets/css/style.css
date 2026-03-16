@@ -1,0 +1,74 @@
+:root {
+    --primary-color: #0077b5;
+    --secondary-color: #00a0dc;
+    --text-color: #333;
+    --bg-color: #f4f4f4;
+    --container-width: 1000px;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background-color: var(--bg-color);
+    margin: 0;
+    padding: 0;
+}
+.container {
+    width: 90%;
+    max-width: var(--container-width);
+    margin: auto;
+    overflow: hidden;
+    padding: 0 20px;
+}
+header {
+    background: #fff;
+    color: var(--primary-color);
+    padding-top: 30px;
+    min-height: 70px;
+    border-bottom: var(--primary-color) 3px solid;
+}
+header a {
+    color: var(--primary-color);
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+}
+header ul {
+    padding: 0;
+    list-style: none;
+}
+header li {
+    float: left;
+    display: inline;
+    padding: 0 20px 0 20px;
+}
+header .logo {
+    float: left;
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+header nav {
+    float: right;
+    margin-top: 10px;
+}
+main {
+    padding: 2rem 0;
+    background: #fff;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    min-height: 400px;
+}
+footer {
+    padding: 20px;
+    margin-top: 20px;
+    color: #fff;
+    background-color: var(--primary-color);
+    text-align: center;
+}
+h1, h2, h3 {
+    color: var(--primary-color);
+}
+.post-meta {
+    color: #666;
+    font-size: 0.9rem;
+}

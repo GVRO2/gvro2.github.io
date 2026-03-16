@@ -1,0 +1,58 @@
+---
+layout: default
+title: Mapa de Calor Tool
+---
+<div id="heatmap-tool-container">
+    <link rel="stylesheet" type="text/css" href="{{ '/assets/css/style.css' | relative_url }}" />
+    <style>
+        #map { height: 500px; width: 100%; }
+        #floating-panel {
+            position: absolute;
+            top: 10px;
+            left: 25%;
+            z-index: 5;
+            background-color: #fff;
+            padding: 5px;
+            border: 1px solid #999;
+            text-align: center;
+            font-family: 'Roboto','sans-serif';
+            line-height: 30px;
+            padding-left: 10px;
+        }
+        #heatmap-tool-container { position: relative; }
+        #cabeçalho { padding: 20px; background: #f9f9f9; border: 1px solid #ddd; margin-top: 20px; }
+        .tool-section { border: 1px solid #333; padding: 15px; margin-bottom: 20px; }
+    </style>
+    <div id="floating-panel">
+        <button id="toggle-heatmap">Toggle Heatmap</button>
+        <button id="change-gradient">Change gradient</button>
+        <button id="change-radius">Change radius</button>
+        <button id="change-opacity">Change opacity</button>
+    </div>
+    <div id="map"></div>
+    <div id="cabeçalho">
+        <h1>Ferramenta de Mapa de Calor</h1>
+        <p>Antes de começar insira a sua chave da api do google-maps no campo abaixo (ou no código fonte).</p>
+        <div class="tool-section">
+            <h4>1. Upload de Waypoints (CSV com Latitude;Longitude)</h4>
+            O arquivo tem cabeçalho? <input type="checkbox" id="hasfileHeaderWaypoint">
+            <input type="file" id="waypoints" accept=".csv, .txt">
+            <button onclick="processWaypointFile()">Montar grafico com latitude e longitude</button>
+        </div>
+        <div class="tool-section">
+            <h4>2. Upload de Endereços (CSV)</h4>
+            O arquivo tem cabeçalho? <input type="checkbox" id="hasfileHeader">
+            <br> Coluna do endereço: <input type="number" id="columnAdressComplete" min="1" style="width: 55px;" value="1">
+            <br>
+            <input type="file" id="endereco" accept=".csv, .txt" />
+            <button onclick="processAdressFile()">Montar grafico</button>
+            <button onclick="cancelarLeitura()">Cancelar Leitura</button>
+        </div>
+    </div>
+</div>
+<script src="https://polyfill.io/v3/polyfill.min.js?features=default"></script>
+<script src="{{ '/assets/js/process-waypoint-file.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/endereco-converter.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/init-map.js' | relative_url }}"></script>
+<script src="{{ '/assets/js/download-csv.js' | relative_url }}"></script>
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY_HERE&callback=initMap&libraries=visualization&v=weekly" defer></script>
